@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninja Valkyrie Esports — Tournament Rulebook & Code of Conduct</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --void: #090b10;
+            --panel: #12161e;
+            --panel-alt: #171d27;
+            --gold: #f7a01d;
+            --gold-bright: #ffcf5c;
+            --danger: #ff3b3b;
+            --steel: #262d3a;
+            --steel-bright: #3a4356;
+            --text-primary: #eef2f7;
+            --text-secondary: #7d8797;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Barlow', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--void);
+            background-image:
+                linear-gradient(rgba(247,160,29,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(247,160,29,0.035) 1px, transparent 1px);
+            background-size: 42px 42px;
+            color: var(--text-primary);
+            display: flex;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--void);
+        }
+
+        /* ===== Sidebar / Mission Briefing Panel ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 290px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--panel) 0%, #0d1017 100%);
+            border-right: 1px solid var(--steel);
+            padding: 2rem 1.4rem;
+            overflow-y: auto;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-brand .hex {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--gold), #c9760a);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: var(--void);
+            font-size: 1.1rem;
+        }
+
+        .nav-brand span {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        nav .eyebrow {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin: 1.75rem 0 0.9rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--steel);
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 0.85rem;
+            border-left: 2px solid transparent;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+            transition: all 0.18s ease;
+            position: relative;
+        }
+
+        nav a::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--steel-bright);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+            transition: background 0.18s ease;
+        }
+
+        nav a:hover {
+            color: var(--void);
+            background: var(--gold);
+            border-left: 2px solid var(--gold-bright);
+        }
+
+        nav a:hover::before {
+            background: var(--void);
+        }
+
+        .nav-footer {
+            margin-top: 2.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--steel);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-footer .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #3ddc84;
+            box-shadow: 0 0 8px #3ddc84;
+        }
+
+        /* ===== Main Content ===== */
+        main {
+            margin-left: 290px;
+            padding: 3.5rem 4rem 5rem;
+            max-width: 920px;
+            width: 100%;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            position: relative;
+            background: linear-gradient(120deg, rgba(247,160,29,0.14), rgba(247,160,29,0) 60%), var(--panel);
+            border: 1px solid var(--steel);
+            border-left: 4px solid var(--gold);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+            padding: 2.25rem 2.5rem;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: 'RULES OF ENGAGEMENT';
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            color: var(--steel-bright);
+        }
+
+        header .eyebrow {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.6rem;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            text-shadow: 0 0 22px rgba(247,160,29,0.35);
+            margin-bottom: 0.6rem;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== Briefing Cards (sections) ===== */
+        section {
+            background: var(--panel);
+            border: 1px solid var(--steel);
+            border-left: 3px solid var(--steel-bright);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+            padding: 2rem 2.25rem;
+            margin-bottom: 1.75rem;
+            position: relative;
+            transition: border-left-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        section:hover {
+            border-left-color: var(--gold);
+            box-shadow: -4px 0 24px -6px rgba(247,160,29,0.25);
+        }
+
+        section h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.45rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            border-bottom: 1px solid var(--steel);
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.1rem;
+        }
+
+        section h2 .badge {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            background: rgba(247,160,29,0.1);
+            border: 1px solid var(--gold);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        ul, ol {
+            padding-left: 1.4rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+            color: var(--text-secondary);
+            padding-left: 0.3rem;
+        }
+
+        li::marker {
+            color: var(--gold);
+        }
+
+        li strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-secondary);
+        }
+
+        .warning-box {
+            background: repeating-linear-gradient(
+                135deg,
+                rgba(255,59,59,0.09),
+                rgba(255,59,59,0.09) 10px,
+                rgba(255,59,59,0.04) 10px,
+                rgba(255,59,59,0.04) 20px
+            );
+            border: 1px solid rgba(255,59,59,0.4);
+            border-left: 4px solid var(--danger);
+            padding: 1rem 1.25rem;
+            margin-top: 1.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+        }
+
+        .warning-box .icon {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: var(--danger);
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .warning-box strong {
+            color: var(--danger);
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-box p {
+            color: #e6a3a3;
+        }
+
+        /* ===== Table Styling ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.25rem;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.85rem 1.1rem;
+            border: 1px solid var(--steel);
+            font-size: 0.98rem;
+        }
+
+        th {
+            background: rgba(247,160,29,0.08);
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+        }
+
+        td {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        tbody tr {
+            transition: background 0.15s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--panel-alt);
+        }
+
+        tbody tr:hover {
+            background: rgba(247,160,29,0.07);
+        }
+
+        td strong {
+            color: var(--text-primary);
+        }
+
+        /* ===== Signature Block ===== */
+        .signature-block {
+            margin-top: 2.5rem;
+            background: linear-gradient(120deg, rgba(247,160,29,0.1), rgba(247,160,29,0) 55%), var(--panel);
+            border: 1px solid var(--steel);
+            border-top: 3px solid var(--gold);
+            clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+            padding: 1.75rem 2.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .signature-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .signature-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: 1px;
+            color: var(--gold);
+            text-shadow: 0 0 18px rgba(247,160,29,0.4);
+            font-style: italic;
+            border-bottom: 2px solid var(--gold);
+            display: inline-block;
+            padding-bottom: 0.15rem;
+        }
+
+        .signature-sub {
+            margin-top: 0.5rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .signature-seal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .seal-hex {
+            width: 64px;
+            height: 64px;
+            background: rgba(247,160,29,0.08);
+            border: 2px solid var(--gold);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--gold);
+        }
+
+        .signature-seal span {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                background-size: 28px 28px;
+            }
+            nav {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+            main {
+                margin-left: 0;
+                padding: 1.5rem 1.25rem 3rem;
+            }
+            header h1 {
+                font-size: 1.9rem;
+            }
+            header::after {
+                display: none;
+            }
+            .signature-block {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hyperlink Navigation Sidebar -->
+    <nav>
+        <div class="nav-brand">
+            <div class="hex">NV</div>
+            <span>NINJA VALKYRIE</span>
+        </div>
+        <p class="eyebrow">Briefing Index</p>
+        <ul>
+            <li><a href="#age-limit">Age &amp; Verification</a></li>
+            <li><a href="#prohibited-items">Item Restrictions</a></li>
+            <li><a href="#device-rules">Devices &amp; Peripherals</a></li>
+            <li><a href="#gameplay-conduct">Gameplay Conduct</a></li>
+            <li><a href="#punishments">Violations &amp; Penalties</a></li>
+            <li><a href="#reporting">Incident Reporting</a></li>
+            <li><a href="#disclaimer">Disclaimer &amp; Copyright</a></li>
+        </ul>
+        <div class="nav-footer">
+            <span class="dot"></span>
+            <span>SERVER STATUS: ONLINE</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <header>
+            <p class="eyebrow">OFFICIAL DOCUMENT // SEASON RULESET</p>
+            <h1>Tournament Rulebook</h1>
+            <p>Standard Operating Guidelines, Player Regulations, and Code of Conduct — Presented by <strong style="color: var(--gold);">Ninja Valkyrie Esports</strong></p>
+        </header>
+
+        <!-- Section 1: Age Limit -->
+        <section id="age-limit">
+            <h2><span class="badge">01</span>Age Restrictions &amp; Verification</h2>
+            <p>To adhere to regulatory requirements and fair play conditions:</p>
+            <ul>
+                <li><strong>Minimum Age Requirement:</strong> Players must be at least <strong>16 years of age</strong> to register and compete in official tournaments.</li>
+                <li><strong>Minor Consent (Ages 16–18):</strong> Players between 16 and 18 years old must submit a written <em>Parental/Guardian Consent Form</em> along with valid government ID verification.</li>
+                <li><strong>Playtime Limits:</strong> Players under the age of 18 are bound by in-game screen time regulations (maximum 3 hours per day as enforced by system protocols).</li>
+            </ul>
+        </section>
+
+        <!-- Section 2: Prohibited Items -->
+        <section id="prohibited-items">
+            <h2><span class="badge">02</span>Item Restrictions (Self-AED / Self-Revive Kit)</h2>
+            <p>To preserve competitive integrity and traditional squad synergy:</p>
+            <ul>
+                <li><strong>Self-AED (Self-Revive Kit) Ban:</strong> The pickup, inventory possession, and activation of the <strong>Self-AED Kit is strictly prohibited</strong> in competitive scrims and custom tournament lobbies.</li>
+                <li><strong>Accidental Pickup:</strong> If a player accidentally loots a Self-AED kit, they must drop it immediately in an open area.</li>
+                <li><strong>Prohibited Vehicles &amp; Equipment:</strong> Certain event-specific gimmicks, super-weapons, or utility items defined prior to match day are disallowed in custom rooms.</li>
+            </ul>
+            <div class="warning-box">
+                <span class="icon">⚠</span>
+                <div>
+                    <strong>Important Notice:</strong>
+                    <p>Using a Self-AED kit to self-revive or gain match points will lead to immediate match nullification for the squad.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Device Rules -->
+        <section id="device-rules">
+            <h2><span class="badge">03</span>Allowed Devices &amp; Peripherals</h2>
+            <ul>
+                <li><strong>Mobile Only:</strong> Only handheld smartphones (Android / iOS) are permitted.</li>
+                <li><strong>Prohibited Devices:</strong> Tablets, iPads, Emulators (PC), and foldables configured for wider aspect ratios are strictly banned.</li>
+                <li><strong>Hardware Add-ons:</strong> External triggers, clip-on cooling pads with built-in buttons, gamepads, and custom tactile buttons are disallowed. Only basic passive earphones/headphones and standard charging cables are permitted.</li>
+            </ul>
+        </section>
+
+        <!-- Section 4: Gameplay Conduct -->
+        <section id="gameplay-conduct">
+            <h2><span class="badge">04</span>Gameplay &amp; Code of Conduct</h2>
+            <ul>
+                <li><strong>Teaming Up:</strong> Colluding with opposing players or teams to share locations, trade kills, or avoid engagements is strictly forbidden.</li>
+                <li><strong>Bug &amp; Glitch Exploitation:</strong> Intentionally abusing map glitches (e.g., getting under textures, see-through walls, invincible positions) is treated as cheating.</li>
+                <li><strong>Third-Party Software:</strong> Use of modified APKs, GFX tools, memory modifiers, automated scripts, or network manipulation tools (DDoS/Lag switching) results in permanent bans.</li>
+                <li><strong>Toxic Behavior:</strong> Use of vulgar language, hate speech, or harassment in all-chat, Discord lobbies, or voice channels is forbidden.</li>
+            </ul>
+        </section>
+
+        <!-- Section 5: Punishments & Penalties -->
+        <section id="punishments">
+            <h2><span class="badge">05</span>Violations &amp; Penalty Matrix</h2>
+            <p>Penalties are enforced systematically based on the severity of the violation:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Infraction</th>
+                        <th>1st Offense</th>
+                        <th>Repeat Offense</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Using Self-AED Kit</strong></td>
+                        <td>Disqualification from match (0 points)</td>
+                        <td>Disqualification from tournament stage</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Using Tablet / Triggers</strong></td>
+                        <td>Match forfeit &amp; Warning</td>
+                        <td>Permanent ban from competitive circuit</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Teaming / Match Fixing</strong></td>
+                        <td>Direct disqualification of both teams</td>
+                        <td>1-year competitive ban for all rosters</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hacking / Modded Files</strong></td>
+                        <td>Permanent Ban + Device/Hardware Blacklist</td>
+                        <td>Legal &amp; publisher escalations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Toxicity / Unsportsmanlike Conduct</strong></td>
+                        <td>Formal warning + Kill point deduction</td>
+                        <td>Roster suspension for upcoming matches</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Section 6: Incident Reporting -->
+        <section id="reporting">
+            <h2><span class="badge">06</span>Incident Reporting &amp; Appeals</h2>
+            <p>To file a dispute or report a violation:</p>
+            <ol>
+                <li>Submit unedited in-game recordings (POV) or death replays within <strong>30 minutes</strong> of match completion.</li>
+                <li>State the match ID, player UID, timestamp, and specific rule violated.</li>
+                <li>Referee decisions following video review are considered final.</li>
+            </ol>
+        </section>
+
+        <!-- Section 7: Disclaimer & Copyright -->
+        <section id="disclaimer">
+            <h2><span class="badge">07</span>Disclaimer &amp; Copyright</h2>
+            <p><strong>Disclaimer:</strong> This rulebook is an independent tournament ruleset organized and enforced by Ninja Valkyrie Esports. It is not affiliated with, endorsed by, or sponsored by any game publisher or developer. Game names, trademarks, and assets referenced herein remain the property of their respective owners and are used solely to describe applicable tournament conditions.</p>
+            <p style="margin-top: 0.9rem;">Ninja Valkyrie Esports reserves the right to amend, update, or enforce any rule at its sole discretion, with or without prior notice, to preserve competitive integrity. Participation in this tournament constitutes full acceptance of the rules stated in this document.</p>
+            <p style="margin-top: 0.9rem;"><strong>Copyright Notice:</strong> © 2026 Ninja Valkyrie Esports. All rights reserved. This document, its structure, layout, and content are the intellectual property of Ninja Valkyrie Esports and may not be copied, reproduced, or redistributed in whole or in part without prior written consent.</p>
+        </section>
+
+        <!-- Official Signature Block -->
+        <div class="signature-block">
+            <div class="signature-content">
+                <p class="signature-label">Authorized &amp; Certified By</p>
+                <p class="signature-name">Ninja Valkyrie Esports</p>
+                <p class="signature-sub">Tournament Operations &amp; Rules Committee</p>
+            </div>
+            <div class="signature-seal">
+                <div class="seal-hex">NV</div>
+                <span>OFFICIAL SEAL</span>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
